@@ -10,6 +10,8 @@ To create yourself an instance of The Guiding Lanterns for yourself, you will ne
 * A good knowledge
 
 Steps:
+
+If you have a data folder:
 ```
 apt install -y curl 
 curl -sL https://deb.nodesource.com/setup_lts.x | bash -
@@ -18,9 +20,23 @@ apt install -y git ffmpeg graphicsmagick speedtest-cli
 npm i -g pm2
 git clone https://github.com/Guiding-Lanterns/Guiding-Lanterns
 cd Guiding-Lanterns
-read -n1 -r -p "Mettre le dossier data puis appuyer sur une touche pour continuer..." key
+read -n1 -r -p "Put the data folder though (S)FTP then press a key" key
 sudo npm i
 nano data/config.json
+pm2 start bot.ecosystem.config.js
+```
+
+If you haven't a data folder:
+```
+apt install -y curl 
+curl -sL https://deb.nodesource.com/setup_lts.x | bash -
+apt install -y nodejs build-essential
+apt install -y git ffmpeg graphicsmagick speedtest-cli
+npm i -g pm2
+git clone https://github.com/Guiding-Lanterns/Guiding-Lanterns
+cd Guiding-Lanterns
+sudo npm i
+node selfhost-install.js
 pm2 start bot.ecosystem.config.js
 ```
 
