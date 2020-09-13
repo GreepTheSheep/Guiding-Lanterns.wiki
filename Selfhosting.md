@@ -10,11 +10,19 @@ To create yourself an instance of The Guiding Lanterns for yourself, you will ne
 * A good knowledge
 
 Steps:
-1. Clone the repository using git `git clone https://github.com/Guiding-Lanterns/Guiding-Lanterns`
-2. Install deps using npm `npm install`
-3. Install PM2 `npm install -g pm2`
-4. Run the installation script `node selfhost-install.js`
-5. Follow instructions
+```
+apt install -y curl 
+curl -sL https://deb.nodesource.com/setup_lts.x | bash -
+apt install -y nodejs build-essential
+apt install -y git ffmpeg graphicsmagick speedtest-cli
+npm i -g pm2
+git clone https://github.com/Guiding-Lanterns/Guiding-Lanterns
+cd Guiding-Lanterns
+read -n1 -r -p "Mettre le dossier data puis appuyer sur une touche pour continuer..." key
+sudo npm i
+nano data/config.json
+pm2 start bot.ecosystem.config.js
+```
 
 ***
 As always, if you have problems with this, you can open an issue for helping us!
